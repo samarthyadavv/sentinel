@@ -106,3 +106,7 @@ The answer endpoint streams newline-delimited JSON events: `delta`, `sources`, `
 ## Verified results
 
 See [verification record](docs/verification.md): 13 backend tests, 1 browser workflow, and 3 mock retrieval checks passed. Frontend build and a fresh migration passed. The Docker image build was blocked by the implementation host's disk capacity; no Railway deployment or real-provider verification is claimed.
+
+## Oracle Cloud VM
+
+For a single-VM deployment with automatic HTTPS and private database ports, see [Oracle deployment](docs/oracle.md). Use `compose.production.yaml`, not the development Compose configuration. The setup requires a VM, a working DNS hostname, and OIDC credentials; it does not provision or incur cloud resources automatically.

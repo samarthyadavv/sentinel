@@ -1,0 +1,5 @@
+[
+ {"document":"Administrators must use hardware security keys for production sign-in.","question":"What security keys must administrators use?","expected_match":true},
+ {"document":"Employees may expense train tickets for business travel.","question":"How are business travel train tickets handled?","expected_match":true},
+ {"document":"Administrators must use hardware security keys.","question":"What is the weather tomorrow?","expected_match":false}
+]

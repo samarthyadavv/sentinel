@@ -1,0 +1,7 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+[deploy]
+startCommand = "sh -c 'exec rq worker --with-scheduler --url \"$REDIS_URL\" ingest'"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

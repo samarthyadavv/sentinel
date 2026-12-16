@@ -1,6 +1,18 @@
 # Sentinel
 
-A small, complete AI document workspace: OIDC sign-in, workspace-scoped retrieval, cited answers, asynchronous ingestion, scoped API keys, and an audit trail. A minimal React interface is served by FastAPI from the same origin.
+Ask a question about a document and expand the citation to check the exact passage behind the answer.
+
+[Watch the 25-second walkthrough](https://github.com/samarthyadavv/sentinel/blob/main/docs/demo.mp4) · [Architecture](docs/architecture.md) · [CI runs](https://github.com/samarthyadavv/sentinel/actions/workflows/ci.yml) · [Changelog](CHANGELOG.md)
+
+[![Sentinel with synthetic data from the browser test](docs/workflow.png)](docs/demo.mp4)
+
+The walkthrough uses five screens from a local Chromium test with mock data.
+
+## Local verification · 16 December 2026
+
+18 tests passed on PostgreSQL 16 with pgvector and Redis. Statement coverage was 74%. All three mock retrieval checks passed. The production frontend build and Chromium workflow passed.
+
+Mock embedding of a 128-word input took **517.78 µs** per call. This measures one Python function on an Apple M2 running Python 3.13.1. The figure is the median of seven batches of 1,000 calls and excludes network and database time. Reproduce it from `backend` with `uv run python ../scripts/benchmark.py`.
 
 **Status:** portfolio implementation, not a security certification. Mock AI mode is functional without an AI API key; sign-in always requires OIDC. No production auth bypass or default accounts are included.
 
@@ -103,7 +115,7 @@ The answer endpoint streams newline-delimited JSON events: `delta`, `sources`, `
 - No malware scanning, SSO administration UI, billing, workspace deletion, or member removal flow in this version.
 - No production provider, Railway deployment, or external identity tenant is assumed to have been verified merely because local tests pass.
 
-## Verified results
+## Earlier verification record
 
 See [verification record](docs/verification.md): 13 backend tests, 1 browser workflow, and 3 mock retrieval checks passed. Frontend build and a fresh migration passed. The Docker image build was blocked by the implementation host's disk capacity; no Railway deployment or real-provider verification is claimed.
 
